@@ -50,17 +50,17 @@ const Orders = () => {
   return (
     <div className="p-8">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900">Commandes</h1>
-        <p className="text-gray-500 text-sm mt-1">{total} commandes au total</p>
+        <h1 className="text-[34px] leading-none font-bold tracking-[-0.035em] text-gray-900">Commandes</h1>
+        <p className="font-serif italic text-gray-600 text-[15px] mt-3">{total} commandes au total</p>
       </div>
 
       {/* Tabs */}
       <div className="flex gap-2 mb-6 flex-wrap">
-        <button onClick={() => setFilter('')} className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${filter === '' ? 'bg-[#008E47] text-white' : 'bg-white text-gray-600 border border-gray-200 hover:border-gray-300'}`}>
+        <button onClick={() => setFilter('')} className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${filter === '' ? 'bg-[#1D1D1B] text-white' : 'bg-white text-gray-600 border border-gray-200 hover:border-gray-300'}`}>
           Toutes ({total})
         </button>
         {STATUS_OPTIONS.map((s) => (
-          <button key={s} onClick={() => setFilter(s)} className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${filter === s ? 'bg-[#008E47] text-white' : 'bg-white text-gray-600 border border-gray-200 hover:border-gray-300'}`}>
+          <button key={s} onClick={() => setFilter(s)} className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${filter === s ? 'bg-[#1D1D1B] text-white' : 'bg-white text-gray-600 border border-gray-200 hover:border-gray-300'}`}>
             {STATUS_LABELS[s]}
           </button>
         ))}
@@ -158,8 +158,8 @@ const Orders = () => {
                     onClick={() => handleStatusUpdate(selected.id, s)}
                     className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
                       selected.status === s
-                        ? 'bg-[#008E47] text-white'
-                        : 'border border-gray-200 text-gray-600 hover:border-[#008E47] hover:text-[#008E47] disabled:opacity-50'
+                        ? 'bg-[#1D1D1B] text-white'
+                        : 'border border-gray-200 text-gray-600 hover:border-[#1D1D1B] hover:text-[#1D1D1B] disabled:opacity-50'
                     }`}>
                     {STATUS_LABELS[s]}
                   </button>

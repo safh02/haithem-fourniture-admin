@@ -97,10 +97,10 @@ const Products = () => {
     <div className="p-8">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Produits</h1>
-          <p className="text-gray-500 text-sm mt-1">{total} produits au total</p>
+          <h1 className="text-[34px] leading-none font-bold tracking-[-0.035em] text-gray-900">Produits</h1>
+          <p className="font-serif italic text-gray-600 text-[15px] mt-3">{total} produits au total</p>
         </div>
-        <button onClick={openAdd} className="flex items-center gap-2 bg-[#008E47] text-white px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-[#007a3d] transition-colors">
+        <button onClick={openAdd} className="flex items-center gap-2 bg-[#1D1D1B] text-white px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-[#3F3F3F] transition-colors">
           <Plus size={16} /> Ajouter un produit
         </button>
       </div>
@@ -110,10 +110,10 @@ const Products = () => {
         <div className="relative">
           <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Rechercher..."
-            className="pl-9 pr-4 py-2 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#008E47] w-56" />
+            className="pl-9 pr-4 py-2 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1D1D1B] w-56" />
         </div>
         <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-4 py-2 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#008E47]">
+          className="px-4 py-2 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1D1D1B]">
           <option value="">Tous les statuts</option>
           <option value="published">Publié</option>
           <option value="draft">Brouillon</option>
@@ -162,7 +162,7 @@ const Products = () => {
                 <td className="px-6 py-4">
                   <div className="flex items-center justify-end gap-1">
                     <button onClick={() => handleToggle(p.id)} className="p-2 hover:bg-gray-100 rounded-lg transition-colors" title={p.status === 'published' ? 'Dépublier' : 'Publier'}>
-                      {p.status === 'published' ? <EyeOff size={15} className="text-gray-400" /> : <Eye size={15} className="text-[#008E47]" />}
+                      {p.status === 'published' ? <EyeOff size={15} className="text-gray-400" /> : <Eye size={15} className="text-[#1D1D1B]" />}
                     </button>
                     <button onClick={() => openEdit(p)} className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
                       <Edit2 size={15} className="text-gray-400" />
@@ -185,12 +185,12 @@ const Products = () => {
             <div>
               <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Nom (Français) *</label>
               <input required value={form.name_fr} onChange={(e) => setForm({ ...form, name_fr: e.target.value })}
-                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#008E47]" />
+                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1D1D1B]" />
             </div>
             <div>
               <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Nom (Arabe)</label>
               <input value={form.name_ar} onChange={(e) => setForm({ ...form, name_ar: e.target.value })} dir="rtl"
-                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#008E47]" />
+                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1D1D1B]" />
             </div>
           </div>
 
@@ -198,12 +198,12 @@ const Products = () => {
             <div>
               <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Description (FR)</label>
               <textarea value={form.description_fr} onChange={(e) => setForm({ ...form, description_fr: e.target.value })} rows={3}
-                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#008E47] resize-none" />
+                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1D1D1B] resize-none" />
             </div>
             <div>
               <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Description (AR)</label>
               <textarea value={form.description_ar} onChange={(e) => setForm({ ...form, description_ar: e.target.value })} rows={3} dir="rtl"
-                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#008E47] resize-none" />
+                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1D1D1B] resize-none" />
             </div>
           </div>
 
@@ -211,7 +211,7 @@ const Products = () => {
             <div>
               <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Catégorie</label>
               <select value={form.category_id} onChange={(e) => setForm({ ...form, category_id: e.target.value })}
-                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#008E47]">
+                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1D1D1B]">
                 <option value="">Choisir...</option>
                 {categories.map((c) => <option key={c.id} value={c.id}>{c.name_fr}</option>)}
               </select>
@@ -220,12 +220,12 @@ const Products = () => {
               <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Prix (DZD)</label>
               <input type="number" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })}
                 disabled={form.is_quote_only} placeholder={form.is_quote_only ? 'Sur devis' : '0'}
-                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#008E47] disabled:bg-gray-50 disabled:text-gray-400" />
+                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1D1D1B] disabled:bg-gray-50 disabled:text-gray-400" />
             </div>
             <div>
               <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Statut</label>
               <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}
-                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#008E47]">
+                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1D1D1B]">
                 <option value="draft">Brouillon</option>
                 <option value="published">Publié</option>
               </select>
@@ -235,14 +235,14 @@ const Products = () => {
           <label className="flex items-center gap-2.5 cursor-pointer">
             <input type="checkbox" checked={form.is_quote_only}
               onChange={(e) => setForm({ ...form, is_quote_only: e.target.checked, price: '' })}
-              className="w-4 h-4 rounded border-gray-300 text-[#008E47] focus:ring-[#008E47]" />
+              className="w-4 h-4 rounded border-gray-300 text-[#1D1D1B] focus:ring-[#1D1D1B]" />
             <span className="text-sm text-gray-700">Prix sur devis uniquement (canapés, tables)</span>
           </label>
 
           <div>
             <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Images</label>
             <input ref={fileRef} type="file" multiple accept="image/*"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:bg-[#008E47] file:text-white file:text-xs file:font-medium" />
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:bg-[#1D1D1B] file:text-white file:text-xs file:font-medium" />
             {editProduct?.images && editProduct.images.length > 0 && (
               <div className="flex gap-2 mt-2">
                 {editProduct.images.map((img, i) => (
@@ -258,7 +258,7 @@ const Products = () => {
               Annuler
             </button>
             <button type="submit" disabled={submitting}
-              className="px-5 py-2.5 bg-[#008E47] text-white rounded-lg text-sm font-medium hover:bg-[#007a3d] disabled:opacity-60 transition-colors">
+              className="px-5 py-2.5 bg-[#1D1D1B] text-white rounded-lg text-sm font-medium hover:bg-[#3F3F3F] disabled:opacity-60 transition-colors">
               {submitting ? 'Enregistrement...' : editProduct ? 'Enregistrer' : 'Ajouter'}
             </button>
           </div>

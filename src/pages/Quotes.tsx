@@ -52,14 +52,14 @@ const Quotes = () => {
   return (
     <div className="p-8">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900">Demandes de Devis</h1>
-        <p className="text-gray-500 text-sm mt-1">{total} demandes au total</p>
+        <h1 className="text-[34px] leading-none font-bold tracking-[-0.035em] text-gray-900">Demandes de Devis</h1>
+        <p className="font-serif italic text-gray-600 text-[15px] mt-3">{total} demandes au total</p>
       </div>
 
       <div className="flex gap-2 mb-6">
         {FILTERS.map(({ value, label }) => (
           <button key={value} onClick={() => setFilter(value)}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${filter === value ? 'bg-[#008E47] text-white' : 'bg-white text-gray-600 border border-gray-200 hover:border-gray-300'}`}>
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${filter === value ? 'bg-[#1D1D1B] text-white' : 'bg-white text-gray-600 border border-gray-200 hover:border-gray-300'}`}>
             {label}
           </button>
         ))}
@@ -93,7 +93,7 @@ const Quotes = () => {
                 <td className="px-6 py-4 text-sm text-gray-400">{new Date(q.created_at).toLocaleDateString('fr-FR')}</td>
                 <td className="px-6 py-4 text-right">
                   <button onClick={() => { setSelected(q); setResponse(q.admin_response || ''); }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#008E47] text-white rounded-lg text-xs font-medium hover:bg-[#007a3d] transition-colors">
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#1D1D1B] text-white rounded-lg text-xs font-medium hover:bg-[#3F3F3F] transition-colors">
                     <MessageSquare size={12} />
                     Répondre
                   </button>
@@ -133,14 +133,14 @@ const Quotes = () => {
               <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Votre réponse</label>
               <textarea value={response} onChange={(e) => setResponse(e.target.value)} rows={5}
                 placeholder="Bonjour, suite à votre demande de devis..."
-                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#008E47] resize-none" />
+                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1D1D1B] resize-none" />
             </div>
 
             <div className="flex justify-end gap-3">
               <button onClick={() => { setSelected(null); setResponse(''); }}
                 className="px-4 py-2 border border-gray-200 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Annuler</button>
               <button onClick={handleRespond} disabled={submitting || !response.trim()}
-                className="px-4 py-2 bg-[#008E47] text-white rounded-lg text-sm font-medium hover:bg-[#007a3d] disabled:opacity-60 transition-colors">
+                className="px-4 py-2 bg-[#1D1D1B] text-white rounded-lg text-sm font-medium hover:bg-[#3F3F3F] disabled:opacity-60 transition-colors">
                 {submitting ? 'Envoi...' : 'Envoyer la réponse'}
               </button>
             </div>

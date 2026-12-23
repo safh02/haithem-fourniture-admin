@@ -20,13 +20,13 @@ const Sidebar = () => {
   const { admin, logout } = useAuth();
 
   return (
-    <div className="w-64 min-h-screen bg-[#0d0d0d] flex flex-col fixed left-0 top-0 bottom-0 z-30">
+    <div className="w-64 min-h-screen bg-[#1D1D1B] flex flex-col fixed left-0 top-0 bottom-0 z-30">
       {/* Logo */}
       <div className="p-6 border-b border-white/10">
-        <h1 className="text-white font-semibold text-lg tracking-wide">
-          Haithem <span className="text-[#008E47]">Fourniture</span>
+        <h1 className="text-white font-bold text-[19px] tracking-[-0.03em]">
+          Haithem <span className="text-white">Fourniture</span>
         </h1>
-        <p className="text-gray-500 text-xs mt-1">Panel Administrateur</p>
+        <p className="font-serif italic text-white/50 text-[12px] mt-1">Panel Administrateur</p>
       </div>
 
       {/* Nav */}
@@ -37,10 +37,10 @@ const Sidebar = () => {
             <Link
               key={to}
               to={to}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all ${
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors duration-150 ease-bo ${
                 active
-                  ? 'bg-[#008E47] text-white'
-                  : 'text-gray-400 hover:text-white hover:bg-white/5'
+                  ? 'bg-white text-gray-900 font-medium'
+                  : 'text-white/60 hover:text-white hover:bg-white/10'
               }`}
             >
               <Icon size={18} />
@@ -53,17 +53,17 @@ const Sidebar = () => {
       {/* Footer */}
       <div className="p-4 border-t border-white/10">
         <div className="flex items-center gap-3 px-3 py-2 mb-1">
-          <div className="w-8 h-8 rounded-full bg-[#008E47] flex items-center justify-center text-white text-sm font-bold flex-shrink-0">
+          <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-gray-900 text-sm font-bold flex-shrink-0">
             {admin?.name?.[0]?.toUpperCase() || 'A'}
           </div>
           <div className="min-w-0">
             <p className="text-white text-sm font-medium truncate">{admin?.name || 'Admin'}</p>
-            <p className="text-gray-500 text-xs truncate">{admin?.email}</p>
+            <p className="text-white/50 text-xs truncate">{admin?.email}</p>
           </div>
         </div>
         <button
           onClick={logout}
-          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-gray-400 hover:text-red-400 hover:bg-red-500/10 transition-all"
+          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-white/60 hover:text-white hover:bg-white/10 transition-colors duration-150 ease-bo"
         >
           <LogOut size={18} />
           Déconnexion

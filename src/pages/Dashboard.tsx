@@ -19,24 +19,24 @@ const Dashboard = () => {
 
   if (loading) return (
     <div className="p-8 flex items-center justify-center min-h-screen">
-      <div className="w-8 h-8 border-4 border-[#008E47] border-t-transparent rounded-full animate-spin" />
+      <div className="w-8 h-8 border-4 border-[#1D1D1B] border-t-transparent rounded-full animate-spin" />
     </div>
   );
 
   return (
     <div className="p-8">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-        <p className="text-gray-500 text-sm mt-1">Vue d'ensemble de votre activité</p>
+        <h1 className="text-[34px] leading-none font-bold tracking-[-0.035em] text-gray-900">Dashboard</h1>
+        <p className="font-serif italic text-gray-600 text-[15px] mt-3">Vue d'ensemble de votre activité</p>
       </div>
 
       {/* Stats */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
         {[
-          { label: "Commandes aujourd'hui", value: summary?.today.orders || 0, sub: fmt(summary?.today.revenue || 0), icon: <ShoppingCart size={18} className="text-[#008E47]" />, bg: 'bg-green-50' },
-          { label: 'Revenue ce mois', value: fmt(summary?.month.revenue || 0), sub: `${summary?.month.orders || 0} commandes`, icon: <TrendingUp size={18} className="text-blue-600" />, bg: 'bg-blue-50' },
-          { label: 'Devis en attente', value: summary?.pending_quotes || 0, sub: 'Réponse requise', icon: <MessageSquare size={18} className="text-yellow-600" />, bg: 'bg-yellow-50' },
-          { label: 'Nouveaux B2B', value: summary?.new_b2b || 0, sub: 'Ce mois-ci', icon: <Users size={18} className="text-purple-600" />, bg: 'bg-purple-50' },
+          { label: "Commandes aujourd'hui", value: summary?.today.orders || 0, sub: fmt(summary?.today.revenue || 0), icon: <ShoppingCart size={18} className="text-[#1D1D1B]" />, bg: 'bg-gray-100' },
+          { label: 'Revenue ce mois', value: fmt(summary?.month.revenue || 0), sub: `${summary?.month.orders || 0} commandes`, icon: <TrendingUp size={18} className="text-gray-900" />, bg: 'bg-gray-100' },
+          { label: 'Devis en attente', value: summary?.pending_quotes || 0, sub: 'Réponse requise', icon: <MessageSquare size={18} className="text-gray-900" />, bg: 'bg-gray-100' },
+          { label: 'Nouveaux B2B', value: summary?.new_b2b || 0, sub: 'Ce mois-ci', icon: <Users size={18} className="text-gray-900" />, bg: 'bg-gray-100' },
         ].map((card, i) => (
           <div key={i} className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
             <div className="flex items-start justify-between mb-4">
@@ -50,13 +50,13 @@ const Dashboard = () => {
       </div>
 
       {/* Revenue Banner */}
-      <div className="bg-[#008E47] rounded-xl p-6 mb-6 flex items-center justify-between">
+      <div className="bg-[#1D1D1B] rounded-xl p-6 mb-6 flex items-center justify-between">
         <div>
-          <p className="text-green-100 text-sm font-medium">Revenue Total Cumulé</p>
+          <p className="text-white/70 text-sm font-medium">Revenue Total Cumulé</p>
           <p className="text-white text-4xl font-bold mt-1">{fmt(summary?.total_revenue || 0)}</p>
-          <p className="text-green-200 text-sm mt-2">Toutes commandes (hors annulées)</p>
+          <p className="text-white/60 text-sm mt-2">Toutes commandes (hors annulées)</p>
         </div>
-        <TrendingUp size={64} className="text-green-200/40" />
+        <TrendingUp size={64} className="text-white/20" />
       </div>
 
       {/* Recent Activity */}
@@ -71,7 +71,7 @@ const Dashboard = () => {
             {summary.recent_activity.map((item: any, i: number) => (
               <div key={i} className="flex items-center justify-between px-6 py-4 hover:bg-gray-50 transition-colors">
                 <div className="flex items-center gap-3">
-                  <div className={`w-2 h-2 rounded-full flex-shrink-0 ${item.type === 'order' ? 'bg-[#008E47]' : 'bg-yellow-400'}`} />
+                  <div className={`w-2 h-2 rounded-full flex-shrink-0 ${item.type === 'order' ? 'bg-[#1D1D1B]' : 'bg-yellow-400'}`} />
                   <div>
                     <p className="text-sm font-medium text-gray-900">{item.label}</p>
                     <p className="text-xs text-gray-400">

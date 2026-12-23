@@ -25,19 +25,19 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f4ef] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#F4F4F4] flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-12 h-12 bg-[#008E47] rounded-xl mb-4">
+          <div className="inline-flex items-center justify-center w-12 h-12 bg-[#1D1D1B] rounded-xl mb-4">
             <span className="text-white text-xl font-bold">H</span>
           </div>
-          <h1 className="text-2xl font-bold text-gray-900">
-            Haithem <span className="text-[#008E47]">Fourniture</span>
+          <h1 className="text-[34px] leading-none font-bold tracking-[-0.035em] text-gray-900">
+            Haithem <span className="text-[#1D1D1B]">Fourniture</span>
           </h1>
-          <p className="text-gray-500 mt-1 text-sm">Panel Administrateur</p>
+          <p className="font-serif italic text-gray-600 mt-3 text-[15px]">Panel Administrateur</p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+        <div className="bg-white rounded-lg border border-gray-200 p-8">
           <h2 className="text-xl font-semibold text-gray-900 mb-6">Connexion</h2>
 
           {error && (
@@ -52,7 +52,7 @@ const Login = () => {
               <input
                 type="email" value={email} onChange={(e) => setEmail(e.target.value)} required
                 placeholder="admin@haithemfourniture.dz"
-                className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#008E47] focus:border-transparent transition-all"
+                className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1D1D1B] focus:border-transparent transition-all"
               />
             </div>
             <div>
@@ -60,12 +60,12 @@ const Login = () => {
               <input
                 type="password" value={password} onChange={(e) => setPassword(e.target.value)} required
                 placeholder="••••••••"
-                className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#008E47] focus:border-transparent transition-all"
+                className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1D1D1B] focus:border-transparent transition-all"
               />
             </div>
             <button
               type="submit" disabled={loading}
-              className="w-full bg-[#008E47] text-white py-2.5 rounded-lg text-sm font-medium hover:bg-[#007a3d] disabled:opacity-60 transition-colors mt-2"
+              className="w-full bg-[#1D1D1B] text-white py-2.5 rounded-lg text-sm font-medium hover:bg-[#3F3F3F] disabled:opacity-60 transition-colors mt-2"
             >
               {loading ? 'Connexion en cours...' : 'Se connecter'}
             </button>

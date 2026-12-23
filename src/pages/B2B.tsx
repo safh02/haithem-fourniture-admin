@@ -75,10 +75,10 @@ const B2B = () => {
     <div className="p-8">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Clients B2B</h1>
-          <p className="text-gray-500 text-sm mt-1">{clients.length} clients professionnels</p>
+          <h1 className="text-[34px] leading-none font-bold tracking-[-0.035em] text-gray-900">Clients B2B</h1>
+          <p className="font-serif italic text-gray-600 text-[15px] mt-3">{clients.length} clients professionnels</p>
         </div>
-        <button onClick={openAdd} className="flex items-center gap-2 bg-[#008E47] text-white px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-[#007a3d] transition-colors">
+        <button onClick={openAdd} className="flex items-center gap-2 bg-[#1D1D1B] text-white px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-[#3F3F3F] transition-colors">
           <Plus size={16} /> Ajouter un client
         </button>
       </div>
@@ -95,8 +95,8 @@ const B2B = () => {
           <div key={c.id} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
             <div className="flex items-center justify-between p-5">
               <div className="flex items-center gap-4">
-                <div className="w-11 h-11 rounded-xl bg-[#008E47]/10 flex items-center justify-center flex-shrink-0">
-                  <span className="text-[#008E47] font-bold text-base">{c.company_name[0].toUpperCase()}</span>
+                <div className="w-11 h-11 rounded-xl bg-[#1D1D1B]/10 flex items-center justify-center flex-shrink-0">
+                  <span className="text-[#1D1D1B] font-bold text-base">{c.company_name[0].toUpperCase()}</span>
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-gray-900">{c.company_name}</p>
@@ -120,7 +120,7 @@ const B2B = () => {
             {expanded === c.id && expandedData && (
               <div className="border-t border-gray-100 px-5 py-4 bg-gray-50/50">
                 <div className="flex items-center gap-2 mb-3">
-                  <Percent size={14} className="text-[#008E47]" />
+                  <Percent size={14} className="text-[#1D1D1B]" />
                   <p className="text-xs font-semibold text-gray-600 uppercase tracking-wide">Remises Configurées</p>
                 </div>
                 {!expandedData.discounts?.length ? (
@@ -133,7 +133,7 @@ const B2B = () => {
                           <span className="text-xs font-medium text-gray-500 uppercase">{d.type === 'category' ? 'Catégorie' : 'Produit'}</span>
                           <span className="text-sm text-gray-700 ml-2">#{d.reference_id}</span>
                         </div>
-                        <span className="text-sm font-bold text-[#008E47]">-{d.discount_percent}%</span>
+                        <span className="text-sm font-bold text-[#1D1D1B]">-{d.discount_percent}%</span>
                       </div>
                     ))}
                   </div>
@@ -150,43 +150,43 @@ const B2B = () => {
           <div>
             <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Nom de l'entreprise *</label>
             <input required value={form.company_name} onChange={(e) => setForm({ ...form, company_name: e.target.value })}
-              className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#008E47]" />
+              className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1D1D1B]" />
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Contact</label>
               <input value={form.contact_name} onChange={(e) => setForm({ ...form, contact_name: e.target.value })}
-                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#008E47]" />
+                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1D1D1B]" />
             </div>
             <div>
               <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Téléphone</label>
               <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#008E47]" />
+                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1D1D1B]" />
             </div>
           </div>
           <div>
             <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Email *</label>
             <input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })}
               disabled={!!editClient}
-              className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#008E47] disabled:bg-gray-50 disabled:text-gray-400" />
+              className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1D1D1B] disabled:bg-gray-50 disabled:text-gray-400" />
           </div>
           {!editClient && (
             <div>
               <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Mot de passe *</label>
               <input required type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })}
-                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#008E47]" />
+                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1D1D1B]" />
             </div>
           )}
           <div>
             <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Adresse</label>
             <textarea value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} rows={2}
-              className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#008E47] resize-none" />
+              className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1D1D1B] resize-none" />
           </div>
           {editClient && (
             <div>
               <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Statut</label>
               <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}
-                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#008E47]">
+                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1D1D1B]">
                 <option value="active">Actif</option>
                 <option value="suspended">Suspendu</option>
               </select>
@@ -194,7 +194,7 @@ const B2B = () => {
           )}
           <div className="flex justify-end gap-3 pt-2 border-t border-gray-100">
             <button type="button" onClick={() => setShowModal(false)} className="px-5 py-2.5 border border-gray-200 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Annuler</button>
-            <button type="submit" disabled={submitting} className="px-5 py-2.5 bg-[#008E47] text-white rounded-lg text-sm font-medium hover:bg-[#007a3d] disabled:opacity-60">
+            <button type="submit" disabled={submitting} className="px-5 py-2.5 bg-[#1D1D1B] text-white rounded-lg text-sm font-medium hover:bg-[#3F3F3F] disabled:opacity-60">
               {submitting ? 'Enregistrement...' : editClient ? 'Modifier' : 'Créer le compte'}
             </button>
           </div>

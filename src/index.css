@@ -2,11 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
-* { font-family: 'Inter', sans-serif; }
+:root {
+  --color-ink: #1d1d1b;
+  --color-focus: #0091c1;
+}
 
-body { background-color: #f5f4ef; }
+* { font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; }
+.font-serif, .font-serif * { font-family: 'Libre Baskerville', Baskerville, Georgia, serif; }
+
+body {
+  background-color: #f4f4f4;
+  color: var(--color-ink);
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { letter-spacing: -0.03em; }
+
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+input[type="checkbox"] { accent-color: var(--color-ink); }
 
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+::-webkit-scrollbar-thumb { background: #cccccc; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #949494; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
