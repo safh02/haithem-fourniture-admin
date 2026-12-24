@@ -260,7 +260,7 @@ const ProductDetail = () => {
               {meta.types.map((t) => <option key={t} value={t}>{TYPE_LABELS[t]}</option>)}
             </select>
           </Field>
-          <Field label="Prix de base (DA)" htmlFor="g-price" hint={type === 'dining' ? 'Prix de la table seule, chaises en plus.' : 'Prix dans la plus petite dimension, options incluses.'}>
+          <Field label="Prix de base (DA)" htmlFor="g-price" hint={type === 'dining' ? 'Prix de la table seule, chaises en plus.' : type === 'nesting_tables' ? 'Prix d’une table de l’ensemble ; chaque taille ajoute son supplément.' : 'Prix dans la plus petite dimension, options incluses.'}>
             <input id="g-price" type="number" min={0} step="100" className={inputCls} value={general.base_price} onChange={(e) => setGeneral({ ...general, base_price: e.target.value })} />
           </Field>
           <Field label="Délai de fabrication (jours)" htmlFor="g-lead">
@@ -305,6 +305,7 @@ const ProductDetail = () => {
                 );
               })}
             </div>
+            <p className="text-xs text-gray-500 mt-1.5">Chaque table de l’ensemble a sa propre taille : ajoutez une dimension par table (la plus grande en premier). Sans choix, 2 à 4 tables selon les dimensions.</p>
           </fieldset>
         )}
         {type === 'dining' && (
