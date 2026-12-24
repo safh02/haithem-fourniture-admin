@@ -10,6 +10,10 @@ import Quotes from './pages/Quotes';
 import B2B from './pages/B2B';
 import Analytics from './pages/Analytics';
 import Settings from './pages/Settings';
+import StudioPage from './pages/studio/StudioPage';
+
+// Design Studio is hidden unless VITE_DESIGN_STUDIO=true
+const studioEnabled = import.meta.env.VITE_DESIGN_STUDIO === 'true';
 
 const protected_page = (Page: React.ComponentType) => (
   <ProtectedRoute>
@@ -31,6 +35,7 @@ const App = () => (
         <Route path="/b2b" element={protected_page(B2B)} />
         <Route path="/analytics" element={protected_page(Analytics)} />
         <Route path="/settings" element={protected_page(Settings)} />
+        {studioEnabled && <Route path="/studio/*" element={protected_page(StudioPage)} />}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

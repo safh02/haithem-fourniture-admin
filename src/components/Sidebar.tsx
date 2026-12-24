@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, Package, ShoppingCart, MessageSquare,
-  Users, BarChart2, Settings, LogOut
+  Users, BarChart2, Settings, LogOut, Sofa
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -14,6 +14,11 @@ const nav = [
   { to: '/analytics', label: 'Analytiques', icon: BarChart2 },
   { to: '/settings', label: 'Paramètres', icon: Settings },
 ];
+
+// Design Studio entry, shown only when VITE_DESIGN_STUDIO=true
+if (import.meta.env.VITE_DESIGN_STUDIO === 'true') {
+  nav.splice(nav.length - 1, 0, { to: '/studio', label: 'Design Studio', icon: Sofa });
+}
 
 const Sidebar = () => {
   const { pathname } = useLocation();
@@ -32,7 +37,7 @@ const Sidebar = () => {
       {/* Nav */}
       <nav className="flex-1 p-4 space-y-0.5 overflow-y-auto">
         {nav.map(({ to, label, icon: Icon }) => {
-          const active = pathname === to;
+          const active = to === '/' ? pathname === to : pathname === to || pathname.startsWith(`${to}/`);
           return (
             <Link
               key={to}
