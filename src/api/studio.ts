@@ -153,3 +153,14 @@ export const uploadModel = (data: FormData) => api.post<Model3D>('/studio/admin/
 export const updateModel = (id: number, data: Record<string, any>) => api.put<Model3D>(`/studio/admin/models/${id}`, data);
 export const publishModel = (id: number) => api.post<Model3D>(`/studio/admin/models/${id}/publish`);
 export const disableModel = (id: number) => api.post<Model3D>(`/studio/admin/models/${id}/disable`);
+
+/* ── 3D showrooms (environment panoramas) ── */
+export interface Showroom {
+  id: number; name_fr: string; name_ar: string | null;
+  file: { url: string; format: string; bytes?: number };
+  show_background: boolean; exposure: string | number; active: boolean; sort_order: number;
+}
+export const listShowrooms = () => api.get<Showroom[]>('/studio/admin/showrooms');
+export const createShowroom = (data: FormData) => api.post<Showroom>('/studio/admin/showrooms', data, multipart);
+export const updateShowroom = (id: number, data: FormData) => api.put<Showroom>(`/studio/admin/showrooms/${id}`, data, multipart);
+export const deleteShowroom = (id: number) => api.delete(`/studio/admin/showrooms/${id}`);

@@ -19,6 +19,8 @@ export const studioSections: StudioSection[] = [
     description: 'Modèles de chaises, tissus, pieds, finitions décoratives, prix et capacités des tables.' },
   { path: 'modeles-3d', label: 'Modèles 3D',
     description: 'Import GLB/glTF, association aux produits et aux pièces, aperçu, vérification des dimensions, publication.' },
+  { path: 'showrooms', label: 'Showrooms 3D',
+    description: 'Panoramas 360° (HDR, JPG, PNG, WebP) qui éclairent la vue 3D et peuvent s’afficher derrière le meuble.' },
   { path: 'configurations', label: 'Configurations & devis', phase: 9,
     description: 'Références, configuration complète chaise par chaise, prix estimé et final, PDF, lien sécurisé.' },
   { path: 'suivi', label: 'Suivi des commandes', phase: 9,

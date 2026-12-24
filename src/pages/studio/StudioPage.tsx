@@ -9,6 +9,7 @@ import Materials from './Materials';
 import Legs from './Legs';
 import Chairs from './Chairs';
 import Models3D from './Models3D';
+import Showrooms from './Showrooms';
 
 const screens: Record<string, React.ComponentType> = {
   '': Overview,
@@ -17,6 +18,7 @@ const screens: Record<string, React.ComponentType> = {
   pieds: Legs,
   chaises: Chairs,
   'modeles-3d': Models3D,
+  showrooms: Showrooms,
   livraison: Delivery,
   reglages: StudioSettingsPage,
 };
