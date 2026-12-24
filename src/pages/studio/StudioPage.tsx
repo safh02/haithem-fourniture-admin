@@ -4,9 +4,19 @@ import Overview from './Overview';
 import StudioSettingsPage from './StudioSettings';
 import Delivery from './Delivery';
 import Planned from './Planned';
+import Products from './Products';
+import Materials from './Materials';
+import Legs from './Legs';
+import Chairs from './Chairs';
+import Models3D from './Models3D';
 
 const screens: Record<string, React.ComponentType> = {
   '': Overview,
+  produits: Products,
+  matieres: Materials,
+  pieds: Legs,
+  chaises: Chairs,
+  'modeles-3d': Models3D,
   livraison: Delivery,
   reglages: StudioSettingsPage,
 };
@@ -23,7 +33,7 @@ const StudioPage = () => (
         <NavLink
           key={s.path}
           to={s.path ? `/studio/${s.path}` : '/studio'}
-          end
+          end={!s.path}
           className={({ isActive }) =>
             `px-3.5 py-2 rounded-lg text-sm transition-colors ${
               isActive ? 'bg-gray-900 text-white' : 'bg-white text-gray-600 border border-gray-200 hover:border-gray-400'
@@ -42,7 +52,7 @@ const StudioPage = () => (
         return (
           <Route
             key={s.path}
-            path={s.path || undefined}
+            path={s.path ? `${s.path}/*` : undefined}
             index={!s.path}
             element={Screen ? <Screen /> : <Planned section={s} />}
           />
