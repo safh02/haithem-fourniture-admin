@@ -164,3 +164,55 @@ export const listShowrooms = () => api.get<Showroom[]>('/studio/admin/showrooms'
 export const createShowroom = (data: FormData) => api.post<Showroom>('/studio/admin/showrooms', data, multipart);
 export const updateShowroom = (id: number, data: FormData) => api.put<Showroom>(`/studio/admin/showrooms/${id}`, data, multipart);
 export const deleteShowroom = (id: number) => api.delete(`/studio/admin/showrooms/${id}`);
+
+/* ───────── Phase 9: configurations, quotes and order tracking ───────── */
+export interface StatusDef { code: string; fr: string; ar: string }
+export interface QuoteTotals {
+  is_final: boolean; subtotal: number; delivery_fee: number | null; total: number;
+  deposit_percent: number | null; deposit_amount: number | null; balance: number | null;
+}
+export interface PriceLine { code: string; label_fr: string; label_ar: string; amount: number }
+export interface Snapshot {
+  product: { id: number; name_fr: string; name_ar: string | null; image: string | null };
+  configurator_type: string; lines: PriceLine[]; total: number; deposit_percent: number | null;
+  items: { position: number; item_type: string; unit_price: number; details: PriceLine[] }[];
+}
+export interface QuoteListItem {
+  id: number; status: string; status_label: string; channel: 'form' | 'whatsapp'; customer_name: string; phone: string;
+  wilaya: string | null; reference: string; product_name: string; created_at: string; updated_at: string; totals: QuoteTotals;
+}
+export interface QuoteDetail {
+  id: number; status: string; status_label: string; channel: 'form' | 'whatsapp';
+  customer_name: string; phone: string; email: string | null; wilaya_code: number | null; wilaya_label: string | null;
+  commune: string | null; address: string | null; comment: string | null; admin_notes: string | null;
+  final_price: number | null; final_delivery_fee: number | null; deposit_percent: number | null; deposit_amount: number | null;
+  created_at: string; updated_at: string;
+  configuration: { id: number; reference: string; created_at: string; estimated_total: number; snapshot: Snapshot; url: string };
+  customer_link: string; contact_whatsapp: string; totals: QuoteTotals;
+  history: { id: number; from_status: string | null; to_status: string; from_label: string | null; to_label: string; note: string | null;
+    changes: Record<string, [unknown, unknown]> | null; created_at: string; admin_name: string | null }[];
+}
+export interface ConfigurationListItem {
+  id: number; public_ref: string; product_id: number; product_name: string; configurator_type: string;
+  estimated_total: number; locale: string; created_at: string; quotes: number; whatsapp_opened: number;
+}
+
+export const listStatuses = () => api.get<StatusDef[]>('/studio/admin/statuses');
+export const listQuotes = (params: { status?: string; q?: string; limit?: number; offset?: number }) =>
+  api.get<{ total: number; counts: Record<string, number>; items: QuoteListItem[] }>('/studio/admin/quotes', { params });
+export const getQuote = (id: number) => api.get<QuoteDetail>(`/studio/admin/quotes/${id}`);
+export const updateQuote = (id: number, data: Record<string, unknown>) => api.put(`/studio/admin/quotes/${id}`, data);
+export const setQuoteStatus = (id: number, status: string, note?: string) => api.post(`/studio/admin/quotes/${id}/status`, { status, note });
+export const listConfigurations = (params: { q?: string; without_quote?: boolean; limit?: number; offset?: number }) =>
+  api.get<{ total: number; items: ConfigurationListItem[] }>('/studio/admin/configurations', { params });
+export const getConfigurationByRef = (ref: string) => api.get(`/studio/admin/configurations/${encodeURIComponent(ref)}`);
+export const createWhatsappQuote = (ref: string, data: Record<string, unknown>) =>
+  api.post<{ id: number }>(`/studio/admin/configurations/${encodeURIComponent(ref)}/quotes`, data);
+// The PDF needs the admin token: fetched as a file, then opened
+export const openQuotePdf = async (id: number) => {
+  const win = window.open('', '_blank');
+  const { data } = await api.get(`/studio/admin/quotes/${id}/pdf`, { responseType: 'blob' });
+  const url = URL.createObjectURL(data);
+  if (win) win.location.href = url; else window.location.href = url;
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+};

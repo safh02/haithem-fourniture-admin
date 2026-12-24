@@ -10,6 +10,7 @@ import Legs from './Legs';
 import Chairs from './Chairs';
 import Models3D from './Models3D';
 import Showrooms from './Showrooms';
+import { QuotesScreen, TrackingScreen } from './Quotes';
 
 const screens: Record<string, React.ComponentType> = {
   '': Overview,
@@ -19,6 +20,8 @@ const screens: Record<string, React.ComponentType> = {
   chaises: Chairs,
   'modeles-3d': Models3D,
   showrooms: Showrooms,
+  configurations: QuotesScreen,
+  suivi: TrackingScreen,
   livraison: Delivery,
   reglages: StudioSettingsPage,
 };
