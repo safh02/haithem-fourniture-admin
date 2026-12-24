@@ -382,7 +382,7 @@ const ProductDetail = () => {
                 <div className="grid sm:grid-cols-3 gap-3">
                   <Field label="Supplément (DA)" htmlFor="d-pd"><input id="d-pd" type="number" step="100" className={inputCls} value={dimForm.price_delta as string} onChange={(e) => setDimForm({ ...dimForm, price_delta: e.target.value })} /></Field>
                   {dimForm.kind === 'range' && (
-                    <Field label="Prix par 10 cm au-delà du minimum (DA)" htmlFor="d-p10"><input id="d-p10" type="number" min={0} step="100" className={inputCls} value={dimForm.price_per_10cm as string} onChange={(e) => setDimForm({ ...dimForm, price_per_10cm: e.target.value })} /></Field>
+                    <Field label="Prix par 10 cm de longueur au-delà du minimum (DA)" htmlFor="d-p10"><input id="d-p10" type="number" min={0} step="100" className={inputCls} value={dimForm.price_per_10cm as string} onChange={(e) => setDimForm({ ...dimForm, price_per_10cm: e.target.value })} /></Field>
                   )}
                   {type === 'dining' && (
                     <Field label="Chaises maximum à cette taille" htmlFor="d-mc"><input id="d-mc" type="number" min={0} max={20} className={inputCls} value={dimForm.max_chairs as string} onChange={(e) => setDimForm({ ...dimForm, max_chairs: e.target.value })} /></Field>
