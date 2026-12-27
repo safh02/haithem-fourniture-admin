@@ -25,7 +25,7 @@ export const studioSections: StudioSection[] = [
     description: 'Références, configuration complète chaise par chaise, prix estimé et final, PDF, lien sécurisé.' },
   { path: 'suivi', label: 'Suivi des commandes',
     description: 'Les 16 statuts, de la configuration enregistrée à la commande terminée, avec historique.' },
-  { path: 'paiements', label: 'Paiements', phase: 10,
+  { path: 'paiements', label: 'Paiements',
     description: 'Méthodes de paiement, justificatifs, validation des acomptes, soldes restants.' },
   { path: 'livraison', label: 'Livraison', description: 'Wilayas desservies, frais et délais' },
   { path: 'statistiques', label: 'Statistiques', phase: 11,

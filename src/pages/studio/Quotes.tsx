@@ -6,6 +6,83 @@ import {
   type QuoteListItem, type QuoteDetail, type StatusDef, type ConfigurationListItem,
 } from '../../api/studio';
 import { inputCls, btnPrimary, btnSecondary, btnSmall, money, Field, ErrorBox, Empty, StatusPill } from './ui';
+import { recordPayment, updateQuote as saveQuote, type PaymentRow } from '../../api/studio';
+import { ProofReview, PayPill, KIND } from './Payments';
+
+const RECORD_METHODS: [string, string][] = [['cash', 'Espèces'], ['virement', 'Virement bancaire'], ['ccp', 'CCP'], ['baridimob', 'BaridiMob'], ['cheque', 'Chèque']];
+
+/** Payments of one order: amounts, proofs to check, payment received directly by the team. */
+const PaymentsCard: React.FC<{ q: QuoteDetail; onChange: () => void }> = ({ q, onChange }) => {
+  const s = q.payment_summary;
+  const [open, setOpen] = useState<PaymentRow | null>(null);
+  const [f, setF] = useState({ kind: s.deposit_paid ? 'balance' : 'deposit', method: 'cash', amount: '', note: '' });
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const closed = ['completed', 'cancelled'].includes(q.status);
+  const record = async (e: React.FormEvent) => {
+    e.preventDefault(); setBusy(true); setError('');
+    try {
+      await recordPayment(q.id, { kind: f.kind, method: f.method, amount: Number(f.amount), note: f.note || undefined });
+      setF({ ...f, amount: '', note: '' }); onChange();
+    } catch (err) { setError(apiErrorText(err)); } finally { setBusy(false); }
+  };
+  return (
+    <section className="bg-white border border-gray-200 rounded-xl p-5 space-y-3">
+      <h3 className="font-semibold text-gray-900">Paiements</h3>
+      <dl className="text-sm space-y-1">
+        <div className="flex justify-between"><dt className="text-gray-600">Acompte demandé</dt><dd>{money(s.deposit_due)} {s.deposit_paid && s.deposit_due > 0 ? '✓' : ''}</dd></div>
+        <div className="flex justify-between"><dt className="text-gray-600">Reçu (validé)</dt><dd className="font-semibold">{money(s.paid)}</dd></div>
+        <div className="flex justify-between"><dt className="text-gray-600">Reste à encaisser</dt><dd>{money(s.remaining_total)}</dd></div>
+      </dl>
+      {q.payments.length > 0 && (
+        <ul className="divide-y divide-gray-100 border-y border-gray-100">
+          {q.payments.map((p) => (
+            <li key={p.id} className="py-2 text-sm flex items-center justify-between gap-2">
+              <span>{KIND[p.kind]} · {p.method_label}<span className="block text-[11px] text-gray-500">{new Date(p.created_at).toLocaleDateString('fr-FR')}{p.reviewed_by ? ` · ${p.reviewed_by}` : ''}</span></span>
+              <span className="text-right whitespace-nowrap">{money(p.amount)}<span className="block"><PayPill status={p.status} /></span></span>
+              {(p.has_proof || p.status === 'pending') && <button className={btnSmall} onClick={() => setOpen(p)}>{p.status === 'pending' ? 'Vérifier' : 'Voir'}</button>}
+            </li>
+          ))}
+        </ul>
+      )}
+      {!closed && q.final_price != null && (
+        <form onSubmit={record} className="space-y-2 pt-1">
+          <p className="text-xs font-medium text-gray-700">Paiement reçu directement (showroom, livraison, virement constaté)</p>
+          <div className="grid grid-cols-2 gap-2">
+            <select className={inputCls} value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value })} aria-label="Type"><option value="deposit">Acompte</option><option value="balance">Solde</option></select>
+            <select className={inputCls} value={f.method} onChange={(e) => setF({ ...f, method: e.target.value })} aria-label="Moyen">{RECORD_METHODS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
+            <input className={inputCls} inputMode="decimal" placeholder="Montant (DA)" value={f.amount} onChange={(e) => setF({ ...f, amount: e.target.value })} aria-label="Montant" />
+            <input className={inputCls} placeholder="Note" value={f.note} onChange={(e) => setF({ ...f, note: e.target.value })} aria-label="Note" />
+          </div>
+          <ErrorBox text={error} />
+          <button className={btnSecondary} disabled={busy || !(Number(f.amount) > 0)}>Enregistrer le paiement</button>
+        </form>
+      )}
+      {open && <ProofReview payment={{ ...open, public_ref: q.configuration.reference }} onClose={() => setOpen(null)} onDone={() => { setOpen(null); onChange(); }} />}
+    </section>
+  );
+};
+
+/** Planned delivery date and the information shown to the customer. */
+const DeliveryCard: React.FC<{ q: QuoteDetail; onChange: () => void }> = ({ q, onChange }) => {
+  const [d, setD] = useState({ delivery_date: q.delivery_date || '', delivery_note: q.delivery_note || '' });
+  const [msg, setMsg] = useState('');
+  const save = async (e: React.FormEvent) => {
+    e.preventDefault(); setMsg('');
+    try { await saveQuote(q.id, { delivery_date: d.delivery_date || null, delivery_note: d.delivery_note }); setMsg('Livraison enregistrée.'); onChange(); }
+    catch (err) { setMsg(apiErrorText(err)); }
+  };
+  return (
+    <form onSubmit={save} className="bg-white border border-gray-200 rounded-xl p-5 space-y-3">
+      <h3 className="font-semibold text-gray-900">Livraison</h3>
+      <p className="text-xs text-gray-500">{q.wilaya_label ? `Wilaya : ${q.wilaya_label}` : 'Wilaya non précisée'}{q.final_delivery_fee != null ? ` · frais ${money(q.final_delivery_fee)}` : ''}</p>
+      <Field label="Date prévue" htmlFor="dl-date"><input id="dl-date" type="date" className={inputCls} value={d.delivery_date} onChange={(e) => setD({ ...d, delivery_date: e.target.value })} /></Field>
+      <Field label="Information pour le client" htmlFor="dl-note"><input id="dl-note" className={inputCls} value={d.delivery_note} onChange={(e) => setD({ ...d, delivery_note: e.target.value })} placeholder="Ex. : livraison le matin, appel 1 h avant" /></Field>
+      {msg && <p className="text-xs text-gray-600" role="status">{msg}</p>}
+      <button className={btnSecondary}>Enregistrer</button>
+    </form>
+  );
+};
 
 const date = (d: string) => new Date(d).toLocaleString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 // Set only by a verified payment (payments module), never by hand
@@ -265,6 +342,9 @@ const QuoteView: React.FC<{ back: string }> = ({ back }) => {
             {!closed && <button className={btnPrimary} disabled={saving}>{saving ? 'Enregistrement…' : 'Enregistrer'}</button>}
           </form>
 
+          <PaymentsCard key={`p${q.updated_at}${q.payments.length}`} q={q} onChange={load} />
+          <DeliveryCard key={`d${q.updated_at}`} q={q} onChange={load} />
+
           <form onSubmit={changeStatus} className="bg-white border border-gray-200 rounded-xl p-5 space-y-3">
             <h3 className="font-semibold text-gray-900">Statut</h3>
             {closed ? <p className="text-sm text-gray-600">Cette demande est « {q.status_label} » : son statut ne peut plus changer.</p> : (
@@ -280,7 +360,7 @@ const QuoteView: React.FC<{ back: string }> = ({ back }) => {
                 </Field>
                 <ErrorBox text={statusError} />
                 <button className={btnPrimary} disabled={!next}>Changer le statut</button>
-                <p className="text-xs text-gray-500">Les statuts d’acompte et de solde seront mis à jour par le module Paiements, à partir d’un paiement vérifié.</p>
+                <p className="text-xs text-gray-500">Les statuts d’acompte et de solde changent automatiquement quand un paiement est validé (carte Paiements).</p>
               </>
             )}
           </form>

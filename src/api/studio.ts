@@ -3,6 +3,7 @@ import api from './index';
 
 export interface StudioSettings {
   id: number;
+  online_payment_provider?: string | null;
   whatsapp_number: string | null;
   default_deposit_percent: string | null;
   payment_instructions: Record<string, any>;
@@ -186,6 +187,8 @@ export interface QuoteDetail {
   customer_name: string; phone: string; email: string | null; wilaya_code: number | null; wilaya_label: string | null;
   commune: string | null; address: string | null; comment: string | null; admin_notes: string | null;
   final_price: number | null; final_delivery_fee: number | null; deposit_percent: number | null; deposit_amount: number | null;
+  delivery_date: string | null; delivery_note: string | null;
+  payments: PaymentRow[]; payment_summary: PaymentSummary;
   created_at: string; updated_at: string;
   configuration: { id: number; reference: string; created_at: string; estimated_total: number; snapshot: Snapshot; url: string };
   customer_link: string; contact_whatsapp: string; totals: QuoteTotals;
@@ -215,4 +218,29 @@ export const openQuotePdf = async (id: number) => {
   const url = URL.createObjectURL(data);
   if (win) win.location.href = url; else window.location.href = url;
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
+};
+
+/* ───────── Phase 10: payments and delivery ───────── */
+export type PaymentStatus = 'pending' | 'accepted' | 'rejected' | 'failed';
+export interface PaymentRow {
+  id: number; kind: 'deposit' | 'balance'; method: string; method_label: string; amount: number; status: PaymentStatus;
+  submitted_via: 'customer' | 'admin' | 'provider'; customer_reference: string | null; customer_note: string | null;
+  admin_note?: string | null; rejection_reason: string | null; created_at: string; reviewed_at: string | null;
+  has_proof: boolean; reviewed_by: string | null;
+  quote_id?: number; customer_name?: string; phone?: string; quote_status?: string; public_ref?: string;
+}
+export interface PaymentSummary {
+  total: number; deposit_due: number; paid: number; deposit_paid: boolean; fully_paid: boolean;
+  remaining_deposit: number; remaining_total: number; pending: number;
+}
+export const listPayments = (status?: PaymentStatus) =>
+  api.get<{ counts: Record<string, number>; items: PaymentRow[] }>('/studio/admin/payments', { params: status ? { status } : {} });
+export const acceptPayment = (id: number, data: { amount?: number; note?: string }) => api.post(`/studio/admin/payments/${id}/accept`, data);
+export const rejectPayment = (id: number, data: { reason: string; note?: string }) => api.post(`/studio/admin/payments/${id}/reject`, data);
+export const recordPayment = (quoteId: number, data: { kind: string; method: string; amount: number; note?: string }) =>
+  api.post(`/studio/admin/quotes/${quoteId}/payments`, data);
+// Proofs are private: fetched with the admin token, shown from memory
+export const fetchProof = async (id: number) => {
+  const { data } = await api.get(`/studio/admin/payments/${id}/proof`, { responseType: 'blob' });
+  return URL.createObjectURL(data as Blob);
 };

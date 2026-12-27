@@ -18,20 +18,21 @@ const StudioSettingsPage = () => {
     enabled_payment_methods: [] as string[],
     payment_instructions: {} as Record<string, Record<string, string>>,
   });
+  const [provider, setProvider] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
   useEffect(() => {
     getStudioSettings()
-      .then(({ data }) => setForm({
+      .then(({ data }) => { setProvider(data.online_payment_provider || null); setForm({
         whatsapp_number: data.whatsapp_number || '',
         default_deposit_percent: data.default_deposit_percent ?? '',
         estimate_disclaimer_fr: data.estimate_disclaimer_fr || '',
         estimate_disclaimer_ar: data.estimate_disclaimer_ar || '',
         enabled_payment_methods: data.enabled_payment_methods || [],
         payment_instructions: data.payment_instructions || {},
-      }))
+      }); })
       .catch((e) => setMessage({ ok: false, text: apiErrorText(e) }))
       .finally(() => setLoading(false));
   }, []);
@@ -104,7 +105,20 @@ const StudioSettingsPage = () => {
             </div>
           );
         })}
-        <p className="text-xs text-gray-500">CIB / Edahabia en ligne : disponible quand un contrat marchand (SATIM ou prestataire agréé) sera configuré.</p>
+        <div className="border border-gray-200 rounded-lg p-4 space-y-2">
+          <p className="text-sm font-medium text-gray-900">Paiement en ligne</p>
+          {[['cib', 'Carte CIB'], ['edahabia', 'Carte Edahabia']].map(([code, label]) => (
+            <label key={code} className={`flex items-center gap-2.5 text-sm ${provider ? 'text-gray-900 cursor-pointer' : 'text-gray-400'}`}>
+              <input type="checkbox" className="w-4 h-4" disabled={!provider} checked={!!provider && form.enabled_payment_methods.includes(code)} onChange={() => toggleMethod(code)} />
+              {label}
+            </label>
+          ))}
+          <p className="text-xs text-gray-500">
+            {provider
+              ? `Prestataire configuré sur le serveur : ${provider}. Un paiement n’est confirmé que par la notification signée de la banque.`
+              : 'Désactivé : il faut un contrat marchand (SATIM ou prestataire agréé, ex. Chargily) et sa clé secrète sur le serveur. Aucun paiement n’est simulé.'}
+          </p>
+        </div>
       </section>
 
       <section className="bg-white rounded-lg border border-gray-200 p-6 space-y-4">
