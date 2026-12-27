@@ -1,23 +1,29 @@
 import { Link, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, Package, ShoppingCart, MessageSquare,
-  Users, BarChart2, Settings, LogOut, Sofa
+  Users, BarChart2, Settings, LogOut, Sofa, Warehouse, Factory, Truck, History, UserCog
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { can, canStudio, owner, type Module } from '../context/permissions';
 
-const nav = [
+const nav: {to:string;label:string;icon:typeof Sofa;module?:Module;ownerOnly?:boolean;studio?:boolean}[] = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/products', label: 'Produits', icon: Package },
-  { to: '/orders', label: 'Commandes', icon: ShoppingCart },
-  { to: '/quotes', label: 'Devis', icon: MessageSquare },
-  { to: '/b2b', label: 'Clients B2B', icon: Users },
-  { to: '/analytics', label: 'Analytiques', icon: BarChart2 },
+  { module: 'catalogue', to: '/products', label: 'Produits', icon: Package },
+  { module: 'orders', to: '/orders', label: 'Commandes', icon: ShoppingCart },
+  { module: 'quotes', to: '/quotes', label: 'Devis', icon: MessageSquare },
+  { module: 'b2b', to: '/b2b', label: 'Clients B2B', icon: Users },
+  { module: 'analytics', to: '/analytics', label: 'Analytiques', icon: BarChart2 },
+  {to:'/inventory',label:'Inventaire',icon:Warehouse,module:'inventory'},
+  {to:'/production',label:'Atelier',icon:Factory,module:'production'},
+  {to:'/shipping',label:'Livraisons',icon:Truck,module:'shipping'},
+  {to:'/team',label:'Équipe et accès',icon:UserCog,ownerOnly:true},
+  {to:'/audit',label:'Historique',icon:History,ownerOnly:true},
   { to: '/settings', label: 'Paramètres', icon: Settings },
 ];
 
 // Design Studio entry, shown only when VITE_DESIGN_STUDIO=true
 if (import.meta.env.VITE_DESIGN_STUDIO === 'true') {
-  nav.splice(nav.length - 1, 0, { to: '/studio', label: 'Design Studio', icon: Sofa });
+  nav.splice(nav.length - 1, 0, { to: '/studio', label: 'Design Studio', icon: Sofa, studio:true });
 }
 
 const Sidebar = () => {
@@ -36,7 +42,7 @@ const Sidebar = () => {
 
       {/* Nav */}
       <nav className="flex-1 p-4 space-y-0.5 overflow-y-auto">
-        {nav.map(({ to, label, icon: Icon }) => {
+        {nav.filter(n=>(!n.module||can(admin,n.module))&&(!n.ownerOnly||owner(admin))&&(!n.studio||canStudio(admin))).map(({ to, label, icon: Icon }) => {
           const active = to === '/' ? pathname === to : pathname === to || pathname.startsWith(`${to}/`);
           return (
             <Link

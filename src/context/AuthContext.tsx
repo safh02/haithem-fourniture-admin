@@ -1,12 +1,13 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { Admin } from '../types';
-import { login as apiLogin, getMe } from '../api';
+import api, { login as apiLogin, getMe } from '../api';
 
 interface AuthContextType {
   admin: Admin | null;
   token: string | null;
   login: (email: string, password: string) => Promise<void>;
   logout: () => void;
+  changePassword: (oldPassword:string,newPassword:string)=>Promise<void>;
   loading: boolean;
 }
 
@@ -18,18 +19,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (token) {
-      getMe()
-        .then((res) => setAdmin(res.data))
-        .catch(() => {
-          localStorage.removeItem('admin_token');
-          setToken(null);
-        })
-        .finally(() => setLoading(false));
-    } else {
-      setLoading(false);
-    }
-  }, [token]);
+    let alive=true;
+    const refresh=()=>{ if(!token)return; getMe().then(res=>{if(alive)setAdmin(res.data);}).catch((e)=>{
+      if(alive&&e.response?.status===401){localStorage.removeItem('admin_token');setToken(null);setAdmin(null);}
+    }).finally(()=>{if(alive)setLoading(false);}); };
+    if(token){setLoading(true);refresh();}else{setAdmin(null);setLoading(false);}
+    const timer=window.setInterval(refresh,30000);
+    window.addEventListener('focus',refresh);
+    return ()=>{alive=false;window.clearInterval(timer);window.removeEventListener('focus',refresh);};
+  },[token]);
+
+  const changePassword=async(oldPassword:string,newPassword:string)=>{
+    const {data}=await api.post('/auth/password',{current_password:oldPassword,new_password:newPassword});
+    localStorage.setItem('admin_token',data.token);setToken(data.token);setAdmin(data.user);
+  };
 
   const login = async (email: string, password: string) => {
     const res = await apiLogin(email, password);
@@ -47,7 +50,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <AuthContext.Provider value={{ admin, token, login, logout, loading }}>
+    <AuthContext.Provider value={{ admin, token, login, logout, loading, changePassword }}>
       {children}
     </AuthContext.Provider>
   );

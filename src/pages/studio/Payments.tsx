@@ -1,3 +1,5 @@
+import {useAuth} from '../../context/AuthContext';
+import {can} from '../../context/permissions';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
@@ -17,6 +19,7 @@ export const PayPill: React.FC<{ status: PaymentStatus }> = ({ status }) => (
 
 /** Shows the private proof and lets the team validate (with the amount really received) or refuse it. */
 export const ProofReview: React.FC<{ payment: PaymentRow; onClose: () => void; onDone: () => void }> = ({ payment, onClose, onDone }) => {
+  const {admin}=useAuth();
   const [url, setUrl] = useState('');
   const [mime, setMime] = useState('');
   const [loadError, setLoadError] = useState('');
@@ -70,7 +73,7 @@ export const ProofReview: React.FC<{ payment: PaymentRow; onClose: () => void; o
             <p className="text-sm text-gray-600"><PayPill status={payment.status} /> {payment.rejection_reason ? `· ${payment.rejection_reason}` : ''}</p>
           ) : payment.submitted_via === 'provider' ? (
             <p className="text-sm text-gray-600">Paiement en ligne : il est confirmé uniquement par la notification signée de la banque.</p>
-          ) : (
+          ) : !can(admin,'studio_payments','update') ? <p className="text-sm text-gray-600">Consultation uniquement.</p> : (
             <>
               <Field label="Montant réellement reçu (DA)" htmlFor="pr-amount" hint="Vérifiez-le sur votre compte avant de valider.">
                 <input id="pr-amount" className={inputCls} inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} />

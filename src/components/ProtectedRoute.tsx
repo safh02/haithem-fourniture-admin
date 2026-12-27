@@ -2,7 +2,7 @@ import { Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { token, loading } = useAuth();
+  const { token, admin, loading } = useAuth();
 
   if (loading) return (
     <div className="min-h-screen flex items-center justify-center bg-[#F4F4F4]">
@@ -10,7 +10,7 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
     </div>
   );
 
-  if (!token) return <Navigate to="/login" replace />;
+  if (!token || !admin) return <Navigate to="/login" replace />;
   return <>{children}</>;
 };
 

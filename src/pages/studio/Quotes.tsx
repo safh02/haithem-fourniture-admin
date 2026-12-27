@@ -1,3 +1,5 @@
+import {useAuth} from '../../context/AuthContext';
+import {can} from '../../context/permissions';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import { ExternalLink, FileText, MessageCircle, Search } from 'lucide-react';
@@ -13,6 +15,7 @@ const RECORD_METHODS: [string, string][] = [['cash', 'Espèces'], ['virement', '
 
 /** Payments of one order: amounts, proofs to check, payment received directly by the team. */
 const PaymentsCard: React.FC<{ q: QuoteDetail; onChange: () => void }> = ({ q, onChange }) => {
+  const {admin}=useAuth();
   const s = q.payment_summary;
   const [open, setOpen] = useState<PaymentRow | null>(null);
   const [f, setF] = useState({ kind: s.deposit_paid ? 'balance' : 'deposit', method: 'cash', amount: '', note: '' });
@@ -45,7 +48,7 @@ const PaymentsCard: React.FC<{ q: QuoteDetail; onChange: () => void }> = ({ q, o
           ))}
         </ul>
       )}
-      {!closed && q.final_price != null && (
+      {can(admin,'studio_payments','create') && !closed && q.final_price != null && (
         <form onSubmit={record} className="space-y-2 pt-1">
           <p className="text-xs font-medium text-gray-700">Paiement reçu directement (showroom, livraison, virement constaté)</p>
           <div className="grid grid-cols-2 gap-2">
@@ -220,6 +223,7 @@ const Configurations: React.FC = () => {
 
 /* ───────── detail ───────── */
 const QuoteView: React.FC<{ back: string }> = ({ back }) => {
+  const {admin}=useAuth();
   const { id } = useParams();
   const statuses = useStatuses();
   const [q, setQ] = useState<QuoteDetail | null>(null);
@@ -339,11 +343,11 @@ const QuoteView: React.FC<{ back: string }> = ({ back }) => {
               {q.totals.balance != null && <div className="flex justify-between"><dt>Solde</dt><dd>{money(q.totals.balance)}</dd></div>}
             </dl>
             {msg && <p className="text-xs text-gray-600" role="status">{msg}</p>}
-            {!closed && <button className={btnPrimary} disabled={saving}>{saving ? 'Enregistrement…' : 'Enregistrer'}</button>}
+            {can(admin,'studio_quotes','update') && !closed && <button className={btnPrimary} disabled={saving}>{saving ? 'Enregistrement…' : 'Enregistrer'}</button>}
           </form>
 
-          <PaymentsCard key={`p${q.updated_at}${q.payments.length}`} q={q} onChange={load} />
-          <DeliveryCard key={`d${q.updated_at}`} q={q} onChange={load} />
+          {can(admin,'studio_payments') && <PaymentsCard key={`p${q.updated_at}${q.payments.length}`} q={q} onChange={load} />}
+          {can(admin,'studio_quotes','update') && <DeliveryCard key={`d${q.updated_at}`} q={q} onChange={load} />}
 
           <form onSubmit={changeStatus} className="bg-white border border-gray-200 rounded-xl p-5 space-y-3">
             <h3 className="font-semibold text-gray-900">Statut</h3>

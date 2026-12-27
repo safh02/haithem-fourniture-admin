@@ -3,6 +3,9 @@ export interface Admin {
   name: string;
   email: string;
   role: string;
+  permissions?: import('../context/permissions').Rights;
+  must_change_password?: boolean;
+  active?: boolean;
 }
 
 export interface Product {

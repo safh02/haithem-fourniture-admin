@@ -12,6 +12,8 @@ import Models3D from './Models3D';
 import Showrooms from './Showrooms';
 import { QuotesScreen, TrackingScreen } from './Quotes';
 import Payments from './Payments';
+import { useAuth } from '../../context/AuthContext';
+import { sectionAllowed } from '../../context/permissions';
 
 const screens: Record<string, React.ComponentType> = {
   '': Overview,
@@ -28,7 +30,11 @@ const screens: Record<string, React.ComponentType> = {
   reglages: StudioSettingsPage,
 };
 
-const StudioPage = () => (
+const StudioPage = () => {
+ const {admin}=useAuth();
+ const sections=studioSections.filter(s=>sectionAllowed(admin,s.path));
+ const first=sections[0]?.path;
+ return (
   <div className="p-8">
     <div className="mb-6">
       <h1 className="text-[34px] leading-none font-bold tracking-[-0.035em] text-gray-900">Design Studio</h1>
@@ -36,7 +42,7 @@ const StudioPage = () => (
     </div>
 
     <nav className="flex flex-wrap gap-2 mb-8 border-b border-gray-200 pb-4" aria-label="Sections du Design Studio">
-      {studioSections.map((s) => (
+      {sections.map((s) => (
         <NavLink
           key={s.path}
           to={s.path ? `/studio/${s.path}` : '/studio'}
@@ -54,7 +60,7 @@ const StudioPage = () => (
     </nav>
 
     <Routes>
-      {studioSections.map((s) => {
+      {sections.map((s) => {
         const Screen = screens[s.path];
         return (
           <Route
@@ -65,9 +71,11 @@ const StudioPage = () => (
           />
         );
       })}
-      <Route path="*" element={<Navigate to="/studio" replace />} />
+      {!sections.some(s=>!s.path)&&first&&<Route index element={<Navigate to={'/studio/'+first} replace/>}/>}
+      <Route path="*" element={<Navigate to={first?'/studio/'+first:'/studio'} replace />} />
     </Routes>
   </div>
-);
+ );
+};
 
 export default StudioPage;
