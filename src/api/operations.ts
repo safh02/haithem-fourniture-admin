@@ -8,7 +8,7 @@ export interface AuditRow{id:string;action:string;target:string;actor_name:strin
 export const listAudit=()=>api.get<AuditRow[]>('/operations/audit');
 export interface StockItem {id:number;sku:string;name:string;kind:string;unit:string;color:string|null;dimensions:string|null;notes:string|null;on_hand:string;reserved:string;available:string;min_stock:string;cost:string|null;active:boolean}
 export interface Movement {id:string;item_id:number;sku:string;name:string;actor_name:string|null;quote_id:number|null;reason:string;delta:string;reserved_delta:string;note:string|null;created_at:string}
-export interface Ref {id:number;name_fr:string;product_id?:number;studio_id?:number|null;tracked?:boolean;category?:string}
+export interface Ref {id:number;name_fr:string;product_id?:number;studio_id?:number|null;configurator_type?:string|null;tracked?:boolean;category?:string}
 export interface References {products:Ref[];legs:Ref[];materials:Ref[];chairs:Ref[];dimensions:Ref[]}
 export interface Rule {id:number;item_id:number;sku:string;name:string;unit:string;match_kind:string;match_id:number;dimension_id:number;finish_id:number;quantity:string}
 export interface Reservation {quote_id:number;public_ref:string;product_name:string;status:string;state:string;items:{name:string;sku:string;quantity:number;unit:string}[];requirements:{name:string;sku:string;quantity:number;available:number;unit:string}[]}
