@@ -6,10 +6,11 @@ import Modal from '../../components/Modal';
 import {stock,createStock,updateStock,archiveStock,moveStock,movements,references,rules,addRule,deleteRule,track,reservations,retryReservation,type StockItem,type Movement,type References,type Rule,type Reservation} from '../../api/operations';
 import {apiErrorText} from '../../api/studio';
 import {inputCls,btnPrimary,btnSecondary,btnSmall,Field,ErrorBox,Empty,StatusPill,money} from '../studio/ui';
-const kinds:Record<string,string>={table:'Tables finies',sofa:'Salons',chair:'Chaises',leg:'Pieds',top:'Plateaux',fabric:'Tissus',material:'Matières',other:'Autres'};
+const kinds:Record<string,string>={table:'Tables à manger / autres',coffee_table:'Tables basses',nesting_tables:'Tables gigognes',sofa:'Salons',chair:'Chaises',leg:'Pieds',top:'Plateaux',fabric:'Tissus',material:'Matières',other:'Autres'};
 const units:Record<string,string>={piece:'Pièce',set:'Ensemble',m:'Mètre',m2:'m²',kg:'kg'};
 const reasons:Record<string,string>={receipt:'Entrée',issue:'Sortie',adjustment:'Ajustement',reserve:'Réservation',release:'Libération',consume:'Fabrication'};
 const states:Record<string,string>={pending:'À réserver',mapping_missing:'Nomenclature incomplète',shortage:'Stock insuffisant',reserved:'Réservé',consumed:'Consommé',released:'Libéré',untracked:'Non suivi'};
+const studioTypes:Record<string,string>={dining_table:'Table à manger',coffee_table:'Table basse',nesting_tables:'Tables gigognes',sofa:'Salon'};
 const matchLabels:Record<string,string>={main:'Meuble principal (chaque pièce)',chair:'Modèle de chaise',leg:'Modèle de pieds',material:'Matière / finition',dimension:'Dimension'};
 const qty=(v:string|number)=>Number(v).toLocaleString('fr-DZ',{maximumFractionDigits:3});
 const heading=(s:string)=> <h2 className="text-lg font-semibold">{s}</h2>;
@@ -57,8 +58,8 @@ function Recipes({items,editable,deletable}:{items:StockItem[];editable:boolean;
  const run=async(fn:()=>Promise<any>)=>{setBusy(true);setError('');try{await fn();await loadRefs();loadRules();}catch(e){setError(apiErrorText(e));}finally{setBusy(false);}};
  const label=(r:Rule)=>{const a=r.match_kind==='chair'?refs?.chairs:r.match_kind==='leg'?refs?.legs:r.match_kind==='material'?refs?.materials:r.match_kind==='dimension'?dims:[];return matchLabels[r.match_kind]+(r.match_id?' — '+(a?.find(x=>x.id===r.match_id)?.name_fr||'#'+r.match_id):'');};
  return <div className="space-y-4"><div className="bg-white rounded-lg border p-5 space-y-3">
-  {heading('Nomenclature par produit')}<p className="text-sm text-gray-600">Associez les articles stockés aux choix du Design Studio. Une règle s’applique à chaque pièce correspondante, par exemple 4 pieds par table ou 4 par chaise.</p>
-  <Field label="Produit du catalogue"><select className={inputCls} value={product} onChange={e=>setProduct(e.target.value)}><option value="">Choisir un produit</option>{refs?.products.map(p=><option key={p.id} value={p.id}>{p.name_fr}{p.studio_id?'':' (Studio non configuré)'}</option>)}</select></Field>
+  {heading('Nomenclature par produit')}<p className="text-sm text-gray-600">Associez les articles stockés aux choix du Design Studio. Une règle s’applique à chaque pièce correspondante, par exemple 4 pieds par table, 4 par chaise ou un plateau par table gigogne.</p>
+  <Field label="Produit du catalogue"><select className={inputCls} value={product} onChange={e=>setProduct(e.target.value)}><option value="">Choisir un produit</option>{refs?.products.map(p=><option key={p.id} value={p.id}>{p.name_fr}{p.configurator_type&&studioTypes[p.configurator_type]?' · '+studioTypes[p.configurator_type]:p.studio_id?'':' (Studio non configuré)'}</option>)}</select></Field>
   {current&&<div className="flex flex-wrap justify-between items-center gap-2 bg-gray-50 rounded-lg p-3"><div><strong className="text-sm">Réservation automatique</strong><p className="text-xs text-gray-600">{current.tracked?'Activée':'Désactivée'} · Activez uniquement après avoir vérifié toutes les règles.</p></div>{editable&&<button className={btnSecondary} disabled={busy||!current.studio_id||(!current.tracked&&!rows.length)} onClick={()=>run(()=>track(current.id,!current.tracked))}>{current.tracked?'Désactiver':'Activer le suivi'}</button>}</div>}
   <ErrorBox text={error}/>
  </div>

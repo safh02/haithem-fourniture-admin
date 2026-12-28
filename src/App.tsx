@@ -14,6 +14,7 @@ import { lazy, Suspense } from 'react';
 import {can,canStudio,owner,type Module} from './context/permissions';
 import Home from './pages/operations/Home';
 import Password from './pages/operations/Password';
+const Showroom=lazy(()=>import('./pages/Showroom'));
 const Team=lazy(()=>import('./pages/operations/Team'));
 const Inventory=lazy(()=>import('./pages/operations/Inventory'));
 const Audit=lazy(()=>import('./pages/operations/Audit'));
@@ -32,6 +33,7 @@ const page=(node:React.ReactNode,module?:Module,ownerOnly=false,studio=false)=><
 const App=()=> <AuthProvider><BrowserRouter><Routes>
   <Route path="/login" element={<Login/>}/>
   <Route path="/" element={page(<Start/>)}/>
+  <Route path="/showroom" element={page(<Showroom/>,'showroom')}/>
   <Route path="/products" element={page(<Products/>,'catalogue')}/>
   <Route path="/orders" element={page(<Orders/>,'orders')}/>
   <Route path="/quotes" element={page(<Quotes/>,'quotes')}/>
@@ -47,3 +49,4 @@ const App=()=> <AuthProvider><BrowserRouter><Routes>
   <Route path="*" element={<Navigate to="/" replace/>}/>
 </Routes></BrowserRouter></AuthProvider>;
 export default App;
+
