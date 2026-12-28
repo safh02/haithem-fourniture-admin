@@ -8,6 +8,7 @@ import { can, canStudio, owner, type Module } from '../context/permissions';
 
 const nav: {to:string;label:string;icon:typeof Sofa;module?:Module;ownerOnly?:boolean;studio?:boolean}[] = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { module: 'showroom', to: '/showroom', label: 'Showroom du site', icon: Sofa },
   { module: 'catalogue', to: '/products', label: 'Produits', icon: Package },
   { module: 'orders', to: '/orders', label: 'Commandes', icon: ShoppingCart },
   { module: 'quotes', to: '/quotes', label: 'Devis', icon: MessageSquare },
@@ -85,3 +86,4 @@ const Sidebar = () => {
 };
 
 export default Sidebar;
+
